@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import ProductDetail from "./pages/ProductDetail";
+import ChatList from "./pages/ChatList";
+import ChatBox from "./pages/ChatBox";
+import Profile from "./pages/Profile";
+import AddProduct from "./pages/AddProduct";
+import EditProduct from "./pages/EditProduct";
+import AuthForm from "./pages/AuthForm";
 
-function App() {
+export default function App() {
+  const location = useLocation();
+  const hideNavbar = ["/signin", "/signup"].includes(location.pathname);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {!hideNavbar && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/chats" element={<ChatList />} />
+        <Route path="/chat/:id" element={<ChatBox />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/add-product" element={<AddProduct />} />
+        <Route path="/edit-product/:id" element={<EditProduct />} />
+        <Route path="/signin" element={<AuthForm type="signin" />} />
+        <Route path="/signup" element={<AuthForm type="signup" />} />
+      </Routes>
+    </>
   );
 }
-
-export default App;
